@@ -38,6 +38,7 @@
 .hero h1{font-size:clamp(2.7rem,8vw,6.2rem);max-width:16ch}
 .shot{position:relative;background:#0c0e13;overflow:hidden;min-height:16rem}
 .shot.wide{position:absolute;inset:0;min-height:0}
+.hero .shot{position:absolute;inset:0;min-height:0}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.95) contrast(1.03)}
 .shot::before,.shot::after{content:"";position:absolute}
 .shot-house::before{left:12%;right:18%;bottom:16%;height:48%;background:linear-gradient(#1c2030,#10131a);border:1px solid rgba(200,204,212,.28);opacity:0}
@@ -117,7 +118,7 @@ const POINTS=[
  ["takedown","05","Free takedown","Every holiday installation includes takedown at the end of the year. We schedule it, pack it, and leave the garage empty."]
 ];
 const COLORS=[["Warm white","Soft gold. The classic luxury line.","w"],["Cool white","Crisp and modern. No yellow cast.","c"],["Red","A true red, spaced even.","r"],["Green","Deep green, not neon.","g"],["Blue","Cobalt, used with intent.","b"],["Your mix","Tell us what you pictured.","m"]];
-const EXTRAS=[["Tree & bush wrapping","Trunk to tip, even spacing, power hidden. Evergreens that look designed, not tangled.","shot-house","holiday-modern.jpg","Evergreen wrapped in warm white lights"],["Wreaths & garland","The door, the entry, the mantel line. Lit, hung, and taken down with the roof.","shot-color","holiday-day.jpg","Lit wreath on a front door"],["Driveway décor","Edges, arches, and the walk from the car to the door. The arrival is part of the install.","shot-roof","holiday-rambler.jpg","Driveway edge lined with holiday lights"],["Yard inflatables","Placed, powered, and aimed so they feel like the yard — not a parking-lot display. Down they come in January.","shot-house","holiday.jpg","Lit yard display in the front garden"]];
+const EXTRAS=[["Tree & bush wrapping","Trunk to tip, even spacing, power hidden. Evergreens that look designed, not tangled.","shot-house","","Evergreen wrapped in warm white lights"],["Wreaths & garland","The door, the entry, the mantel line. Lit, hung, and taken down with the roof.","shot-color","holiday.jpg","Lit wreath on a front door"],["Driveway décor","Edges, arches, and the walk from the car to the door. The arrival is part of the install.","shot-roof","holiday-rambler.jpg","Driveway edge lined with holiday lights"],["Yard inflatables","Placed, powered, and aimed so they feel like the yard — not a parking-lot display. Down they come in January.","shot-house","holiday-modern.jpg","Lit yard display in the front garden"]];
 const STUDIO=[
  ["permanent","Permanent lighting","One install on the fascia. Warm white every night, color when you want it, from the phone."],
  ["indoor","Indoor lighting","Recessed, pendants, vanities, dimmers. Rooms that feel finished after dark."],
@@ -160,7 +161,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 function star(on){return '<svg viewBox="0 0 24 24" class="star'+(on?" on":"")+'" aria-hidden="true"><path d="M12 3.2 14.7 9l6.3.6-4.8 4.1 1.5 6.1L12 16.8 6.3 19.8 7.8 13.7 3 9.6 9.3 9z"/></svg>';}
 function stars(n,live){let h='<div class="stars"'+(live?' role="radiogroup"':' aria-hidden="true"')+'>';for(let i=1;i<=5;i++){if(live)h+='<button type="button" class="star" data-star="'+i+'" aria-label="'+i+' stars">'+star(i<=n)+'</button>';else h+=star(i<=n);}return h+'</div>';}
 function clock(){const left=DEADLINE-Date.now();if(left<=0)return '<p class="lead">The November 1 offer has closed. Call for whatever holiday dates are still open.</p>';const s=Math.floor(left/1000),u=[["Days",Math.floor(s/86400)],["Hrs",Math.floor(s%86400/3600)],["Min",Math.floor(s%3600/60)],["Sec",s%60]];return '<p class="eyebrow">Offer ends November 1</p><div class="clock">'+u.map(x=>'<span>'+x[0]+'<b>'+String(x[1]).padStart(2,"0")+'</b></span>').join("")+'</div>';}
-function shot(kind,label,src){src=src||IMG[kind]||"";return '<div class="shot '+kind+'" role="img" aria-label="'+esc(label)+'">'+(src?'<img src="'+src+'" alt="'+esc(label)+'" loading="lazy" decoding="async" onerror="this.remove()">':'')+'</div>';}
+function shot(kind,label,src){src=(src===undefined?IMG[kind]:src)||"";return '<div class="shot '+kind+'" role="img" aria-label="'+esc(label)+'">'+(src?'<img src="'+src+'" alt="'+esc(label)+'" loading="lazy" decoding="async" onerror="this.remove()">':'')+'</div>';}
 function cta(title,service,deck){return '<section class="cta"><div class="wrap"><div><p class="eyebrow">West Jordan · Salt Lake County</p><h2 class="display" style="font-size:clamp(2rem,5vw,3.4rem)">'+esc(title)+'</h2><p class="lead">'+esc(deck)+' A real person at <a class="gold" href="tel:'+TEL+'">'+PHONE+'</a>.</p></div><div><a class="btn" href="#/quote" data-service="'+esc(service)+'">Request a quote</a> <a class="ghost" href="tel:'+TEL+'">Call '+PHONE+'</a></div></div></section>';}
 function extrasStore(){try{return JSON.parse(localStorage.getItem("glowmode-reviews")||"[]");}catch(e){return [];}}
 function allReviews(){return extrasStore().concat(SEED);}
